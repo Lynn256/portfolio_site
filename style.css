@@ -1,5 +1,8 @@
+/* Import Creative & Professional Display Font (Outfit + Plus Jakarta Sans) */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
 :root {
-  --navy-dark: #0a192f;      /* Deep Navy for Header, Footer & Headings */
+  --navy-dark: #091629;      /* Deep Navy for Header, Footer & Headings */
   --navy-mid: #172a46;       /* Secondary Navy for hover states */
   --blue-accent: #0284c7;    /* Vibrant Light/Sky Blue for interactive accents */
   --blue-soft: #e0f2fe;      /* Soft Ice/Light Blue for badges & active links */
@@ -8,7 +11,10 @@
   --text-main: #0f172a;      /* High-contrast dark navy-slate text */
   --text-muted: #334155;     /* Readable secondary text */
   --border: #bae6fd;         /* Light Blue card & section borders */
-  --focus: #f59e0b;          /* High-visibility keyboard focus ring */
+  --focus: #f59e0b;
+  --warm-gold: #f59e0b;
+  --warm-amber: #fbbf24;
+  --warm-cream: #fffbeb;          /* High-visibility keyboard focus ring */
 }
 
 * {
@@ -18,8 +24,10 @@
 }
 
 body {
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   background-color: var(--bg-page);
+  background-image: radial-gradient(#bae6fd 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
   color: var(--text-main);
   line-height: 1.65;
   display: flex;
@@ -113,15 +121,32 @@ main {
   flex: 1;
 }
 
+/* Bigger, Creative Brand Name in Top Nav */
+.brand-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Bigger, Creative Main Page Headings */
 h1 {
+  font-family: 'Outfit', sans-serif;
   color: var(--navy-dark);
-  font-size: 2.1rem;
+  font-size: 2.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
   margin-bottom: 16px;
   padding-bottom: 10px;
   border-bottom: 2px solid var(--border);
 }
 
 h2, h3 {
+  font-family: 'Outfit', sans-serif;
   color: var(--navy-mid);
   margin-bottom: 12px;
 }
@@ -422,4 +447,552 @@ footer p {
 
 .skill-group .two-col-list {
   margin-top: 4px;
+}
+/* Beyond the Classroom: Multi-Photo Experience Cards */
+.experience-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.experience-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--navy-dark);
+  border-radius: 10px;
+  padding: 28px;
+  box-shadow: 0 4px 12px rgba(10, 25, 47, 0.05);
+}
+
+/* Bento Photo Collage Grid */
+.photo-collage {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 160px;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.photo-collage figure {
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  position: relative;
+}
+
+/* Make the 1st photo large (2 columns wide, 2 rows tall) */
+.photo-collage figure:nth-child(1) {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* Make the 2nd photo wide (2 columns wide, 1 row tall) */
+.photo-collage figure:nth-child(2) {
+  grid-column: span 2;
+}
+
+/* Photos 3 and 4 automatically fill the bottom-right 1x1 slots */
+
+.photo-collage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.photo-collage figure:hover img {
+  transform: scale(1.03);
+}
+
+/* Optional overlay caption at the bottom of a collage tile */
+.photo-collage figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(10, 25, 47, 0.8); /* Deep navy translucent bar */
+  color: #ffffff;
+  font-size: 0.78rem;
+  padding: 6px 10px;
+  text-align: center;
+}
+
+/* Mobile Collage: Stack cleanly into 2 columns */
+@media (max-width: 768px) {
+  .photo-collage {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 140px;
+  }
+
+  .photo-collage figure:nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .photo-collage figure:nth-child(2) {
+    grid-column: span 1;
+  }
+}
+/* =========================================
+   CREATIVE GRAPHIC UPGRADES (Hearts & Shapes)
+   ========================================= */
+
+/* 1. Subtle Soft-Blue Polka/Dot Grid Background Texture */
+body {
+  background-color: var(--bg-page);
+  background-image: radial-gradient(#bae6fd 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+/* 2. Decorative Corner Circles & Soft Glow on Hero Card */
+.split-layout {
+  position: relative;
+  overflow: hidden;
+}
+
+.split-layout::before {
+  content: "";
+  position: absolute;
+  top: -45px;
+  right: -45px;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(2, 132, 199, 0.14) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.split-layout::after {
+  content: "♡";
+  position: absolute;
+  bottom: 14px;
+  right: 22px;
+  font-size: 2.2rem;
+  color: rgba(2, 132, 199, 0.16);
+  pointer-events: none;
+  font-weight: 700;
+}
+
+/* 3. Creative Floating Heart & Sparkle Divider */
+.graphic-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 28px 0 8px;
+  color: var(--blue-accent);
+  font-size: 1.1rem;
+}
+
+.graphic-divider::before,
+.graphic-divider::after {
+  content: "";
+  height: 2px;
+  width: 60px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+
+/* 4. Custom Heart Bullet List (Use class="heart-list" on any <ul>) */
+.heart-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.heart-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text-muted);
+}
+
+.heart-list li::before {
+  content: "♥";
+  color: var(--navy-dark);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+/* 5. Playful Tilted Polaroid Frame Option for Collage Photos */
+.photo-collage figure:nth-child(2) {
+  border-color: var(--blue-accent);
+}
+/* =========================================
+   PAGE-SPECIFIC ANIMATED AVATAR
+   ========================================= */
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.page-avatar-widget {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--navy-dark);
+  box-shadow: 0 8px 20px rgba(10, 25, 47, 0.18);
+  overflow: hidden;
+  z-index: 90;
+  animation: gentleFloat 3.5s ease-in-out infinite;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.page-avatar-widget:hover {
+  border-color: var(--blue-accent);
+  transform: scale(1.08);
+  animation-play-state: paused;
+}
+
+.page-avatar-widget img,
+.page-avatar-widget video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* Accessibility: Stop animation if user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .page-avatar-widget {
+    animation: none;
+  }
+}
+
+/* Keep it compact on small phone screens */
+@media (max-width: 600px) {
+  .page-avatar-widget {
+    width: 64px;
+    height: 64px;
+    bottom: 16px;
+    right: 16px;
+  }
+}
+/* =========================================
+   WARM-TONED STREAKS & ACCENTS
+   ========================================= */
+
+/* 1. Soft Diagonal Warm Sunbeam Streak Across Page Background */
+body {
+  background-color: var(--bg-page);
+  background-image: 
+    linear-gradient(125deg, rgba(251, 191, 36, 0.14) 0%, rgba(254, 243, 199, 0.08) 28%, transparent 55%),
+    radial-gradient(#bae6fd 1.25px, transparent 1.25px);
+  background-size: 100% 100%, 24px 24px;
+  background-attachment: fixed;
+}
+
+/* 2. Warm Gold-to-Sky-Blue Gradient Streak Under Main Page Headings */
+h1 {
+  border-bottom: none;
+  position: relative;
+  padding-bottom: 14px;
+}
+
+h1::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--warm-gold) 0%, var(--warm-amber) 25%, var(--blue-accent) 75%, transparent 100%);
+}
+
+/* 3. Warm Cream & Gold Corner Glow on Hero Card */
+.split-layout {
+  background: linear-gradient(135deg, #ffffff 65%, var(--warm-cream) 100%);
+}
+
+.split-layout::after {
+  color: rgba(245, 158, 11, 0.25); /* Soft warm gold heart in the corner */
+}
+
+/* 4. Warm Highlight Border on Card Hover */
+.card:hover {
+  border-top-color: var(--warm-gold);
+  box-shadow: 0 12px 24px rgba(245, 158, 11, 0.12);
+}
+
+/* 5. Warm Gold Ring Around Your Avatar Companion */
+.page-avatar-widget {
+  border: 3px solid var(--warm-gold);
+  box-shadow: 0 8px 20px rgba(10, 25, 47, 0.18), 0 0 0 3px rgba(93, 80, 49, 0.25);
+}
+
+.page-avatar-widget:hover {
+  border-color: var(--navy-dark);
+}
+/* =========================================
+   VARIABLE-SIZE CARD GRID & TABLES (Page 7)
+   ========================================= */
+.variable-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+  align-items: start;
+}
+
+/* Variable Card Widths on Desktop */
+.span-4 { grid-column: span 4; }
+.span-5 { grid-column: span 5; }
+.span-6 { grid-column: span 6; }
+.span-7 { grid-column: span 7; }
+.span-8 { grid-column: span 8; }
+.span-12 { grid-column: span 12; }
+
+/* Stack all cards full-width on tablets & phones */
+@media (max-width: 900px) {
+  .span-4, .span-5, .span-6, .span-7, .span-8, .span-12 {
+    grid-column: span 12;
+  }
+}
+
+/* Responsive Scroll Wrapper for Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.portfolio-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  text-align: left;
+  background: var(--surface);
+}
+
+.portfolio-table th {
+  background: var(--navy-dark);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-bottom: 2px solid var(--warm-gold);
+}
+
+.portfolio-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.portfolio-table tbody tr:nth-child(even) {
+  background: var(--bg-page);
+}
+
+.portfolio-table tbody tr:hover {
+  background: var(--warm-cream);
+}
+
+/* Question & Answer Blocks (Card 2) */
+.qa-block {
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--bg-page);
+  border-left: 3px solid var(--warm-gold);
+  border-radius: 0 6px 6px 0;
+}
+
+.qa-block h3 {
+  font-size: 1rem;
+  color: var(--navy-dark);
+  margin-bottom: 6px;
+}
+
+.qa-block p {
+  margin-bottom: 0;
+}
+/* =========================================
+   INDUSTRY CARD MEDIA & 3-PHOTO MINI-COLLAGE
+   ========================================= */
+.card-figure {
+  margin: 0 0 16px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.card-figure img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  object-position: center 20%; /* Prevents cutting off heads in event photos */
+  display: block;
+}
+
+/* 3-Photo Mini-Collage inside a single card */
+.mini-collage-3 {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  grid-template-rows: 96px 96px; /* Total height = 200px with 8px gap */
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.mini-collage-3 figure {
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+/* 1st photo spans the full left side */
+.mini-collage-3 figure:nth-child(1) {
+  grid-row: span 2;
+}
+
+.mini-collage-3 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  margin-bottom: 0;
+}
+/* =========================================
+   BOTTOM PREVIOUS / NEXT PAGE ARROWS
+   ========================================= */
+.page-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 2px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  color: var(--navy-dark);
+  border: 2px solid var(--navy-dark);
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 10px rgba(10, 25, 47, 0.05);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pagination-btn:hover {
+  background: var(--navy-dark);
+  color: #ffffff;
+  border-color: var(--warm-gold);
+  transform: translateY(-2px);
+}
+
+.pagination-btn.next-btn {
+  margin-left: auto; /* Keeps the Next button aligned right even on Page 1 */
+  background: var(--navy-dark);
+  color: #ffffff;
+}
+
+.pagination-btn.next-btn:hover {
+  background: var(--blue-accent);
+  border-color: var(--blue-accent);
+}
+
+.pagination-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.8;
+  font-weight: 600;
+}
+/* Show full picture without cropping */
+.card-figure.full-image img {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: contain;
+  background-color: var(--bg-page);
+}
+/* =========================================
+   HORIZONTAL SCROLL PHOTO GALLERY
+   ========================================= */
+.horizontal-scroller {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--blue-accent) var(--blue-soft);
+}
+
+/* Custom sleek scrollbar for Chrome, Edge & Safari */
+.horizontal-scroller::-webkit-scrollbar {
+  height: 6px;
+}
+
+.horizontal-scroller::-webkit-scrollbar-track {
+  background: var(--blue-soft);
+  border-radius: 999px;
+}
+
+.horizontal-scroller::-webkit-scrollbar-thumb {
+  background: var(--blue-accent);
+  border-radius: 999px;
+}
+
+.horizontal-scroller figure {
+  flex: 0 0 82%; /* Shows 1 main photo + a peek of the next photo so users know to scroll */
+  scroll-snap-align: start;
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.horizontal-scroller img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.horizontal-scroller figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(10, 25, 47, 0.8);
+  color: #ffffff;
+  font-size: 0.78rem;
+  padding: 5px 10px;
+  text-align: center;
+}
+
+.scroll-hint {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--blue-accent);
+  font-weight: 600;
+  margin-top: -10px;
+  margin-bottom: 12px;
+  text-align: right;
 }
